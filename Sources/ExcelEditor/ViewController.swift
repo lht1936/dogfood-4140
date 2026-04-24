@@ -220,7 +220,7 @@ class ViewController: NSViewController {
     }
     
     private func getCellValue(row: Int, column: Int) -> String? {
-        if let cellView = tableView.view(atColumn: column, row: row - 1, makeIfNecessary: false) as? NSTableCellView,
+        if let cellView = tableView.view(atColumn: column - 1, row: row - 1, makeIfNecessary: false) as? NSTableCellView,
            let textField = cellView.textField {
             return textField.stringValue.isEmpty ? nil : textField.stringValue
         }
