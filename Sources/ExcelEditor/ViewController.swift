@@ -79,8 +79,11 @@ class ViewController: NSViewController {
         var col = column
         while col > 0 {
             col -= 1
-            let letter = String(UnicodeScalar(65 + col % 26)!)
-            result = letter + result
+            let asciiValue = 65 + col % 26
+            if let scalar = UnicodeScalar(asciiValue) {
+                let letter = String(scalar)
+                result = letter + result
+            }
             col /= 26
         }
         return result
@@ -220,7 +223,7 @@ class ViewController: NSViewController {
     }
     
     private func getCellValue(row: Int, column: Int) -> String? {
-        if let cellView = tableView.view(atColumn: column, row: row - 1, makeIfNecessary: false) as? NSTableCellView,
+        if let cellView = tableView.view(atColumn: column - 1, row: row - 1, makeIfNecessary: false) as? NSTableCellView,
            let textField = cellView.textField {
             return textField.stringValue.isEmpty ? nil : textField.stringValue
         }
@@ -291,7 +294,7 @@ extension ViewController: NSTableViewDataSource, NSTableViewDelegate {
         }
         
         let columnIndex = tableView.tableColumns.firstIndex(of: tableColumn) ?? 0
-        let actualColumn = columnIndex
+        let actualColumn = columnIndex + 1
         
         let value = currentWorksheet?.getCell(row: row + 1, column: actualColumn)?.value ?? ""
         textField.stringValue = value
@@ -318,9 +321,10 @@ extension ViewController: NSTextFieldDelegate {
         guard let textField = notification.object as? NSTextField else { return }
         
         let row = textField.tag + 1
-        let column = tableView.column(for: textField)
+        let columnIndex = tableView.column(for: textField)
+        let column = columnIndex + 1
         
-        if column > 0 {
+        if column > 1 {
             if currentWorksheet == nil {
                 var worksheet = Worksheet(name: "Sheet1", rid: "rId1")
                 worksheet.setCell(row: row, column: column, value: textField.stringValue)
