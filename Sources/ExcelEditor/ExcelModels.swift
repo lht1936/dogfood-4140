@@ -57,8 +57,11 @@ struct Worksheet {
         var col = column
         while col > 0 {
             col -= 1
-            let letter = String(UnicodeScalar(65 + col % 26)!)
-            columnLetters = letter + columnLetters
+            let asciiValue = 65 + col % 26
+            if let scalar = UnicodeScalar(asciiValue) {
+                let letter = String(scalar)
+                columnLetters = letter + columnLetters
+            }
             col /= 26
         }
         return "\(columnLetters)\(row)"

@@ -168,8 +168,10 @@ class ExcelReader {
         
         var column = 0
         for char in columnStr.uppercased() {
-            let charValue = Int(char.asciiValue! - 64)
-            column = column * 26 + charValue
+            if let asciiValue = char.asciiValue, asciiValue >= 65 && asciiValue <= 90 {
+                let charValue = Int(asciiValue - 64)
+                column = column * 26 + charValue
+            }
         }
         
         let row = Int(rowStr) ?? 0
